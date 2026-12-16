@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T08:27:41Z",
+  "generated_at": "2026-12-16T08:44:33Z",
   "source_status": "stale",
-  "standings_date": null,
+  "standings_date": "2026-12-16",
   "matches": [
     {
       "league": "saudi",
@@ -34,5 +34,1682 @@
       "time": "19:00"
     }
   ],
-  "standings": []
+  "standings": [
+    {
+      "league": "saudi",
+      "leagueAr": "الدوري السعودي",
+      "leagueEn": "Saudi Pro League",
+      "rows": [
+        {
+          "pos": 1,
+          "team": "الهلال",
+          "played": 14,
+          "won": 12,
+          "drawn": 1,
+          "lost": 1,
+          "points": 37
+        },
+        {
+          "pos": 2,
+          "team": "القادسية",
+          "played": 16,
+          "won": 12,
+          "drawn": 1,
+          "lost": 3,
+          "points": 37
+        },
+        {
+          "pos": 3,
+          "team": "النصر",
+          "played": 15,
+          "won": 12,
+          "drawn": 1,
+          "lost": 2,
+          "points": 37
+        },
+        {
+          "pos": 4,
+          "team": "الأهلي",
+          "played": 16,
+          "won": 11,
+          "drawn": 1,
+          "lost": 4,
+          "points": 34
+        },
+        {
+          "pos": 5,
+          "team": "الاتحاد",
+          "played": 14,
+          "won": 8,
+          "drawn": 5,
+          "lost": 1,
+          "points": 29
+        },
+        {
+          "pos": 6,
+          "team": "Neom SC",
+          "played": 15,
+          "won": 7,
+          "drawn": 2,
+          "lost": 6,
+          "points": 23
+        },
+        {
+          "pos": 7,
+          "team": "الاتفاق",
+          "played": 16,
+          "won": 6,
+          "drawn": 4,
+          "lost": 6,
+          "points": 22
+        },
+        {
+          "pos": 8,
+          "team": "الشباب",
+          "played": 14,
+          "won": 5,
+          "drawn": 5,
+          "lost": 4,
+          "points": 20
+        },
+        {
+          "pos": 9,
+          "team": "الخلود",
+          "played": 15,
+          "won": 5,
+          "drawn": 5,
+          "lost": 5,
+          "points": 20
+        },
+        {
+          "pos": 10,
+          "team": "Al Diriyah",
+          "played": 15,
+          "won": 4,
+          "drawn": 5,
+          "lost": 6,
+          "points": 17
+        },
+        {
+          "pos": 11,
+          "team": "الخليج",
+          "played": 15,
+          "won": 3,
+          "drawn": 7,
+          "lost": 5,
+          "points": 16
+        },
+        {
+          "pos": 12,
+          "team": "الفيحاء",
+          "played": 15,
+          "won": 3,
+          "drawn": 6,
+          "lost": 6,
+          "points": 15
+        },
+        {
+          "pos": 13,
+          "team": "Al Faisaly",
+          "played": 15,
+          "won": 3,
+          "drawn": 5,
+          "lost": 7,
+          "points": 14
+        },
+        {
+          "pos": 14,
+          "team": "الحزم",
+          "played": 16,
+          "won": 3,
+          "drawn": 4,
+          "lost": 9,
+          "points": 13
+        },
+        {
+          "pos": 15,
+          "team": "الرياض",
+          "played": 14,
+          "won": 3,
+          "drawn": 4,
+          "lost": 7,
+          "points": 13
+        },
+        {
+          "pos": 16,
+          "team": "التعاون",
+          "played": 15,
+          "won": 1,
+          "drawn": 6,
+          "lost": 8,
+          "points": 9
+        },
+        {
+          "pos": 17,
+          "team": "الفتح",
+          "played": 15,
+          "won": 2,
+          "drawn": 3,
+          "lost": 10,
+          "points": 9
+        },
+        {
+          "pos": 18,
+          "team": "Abha",
+          "played": 15,
+          "won": 0,
+          "drawn": 5,
+          "lost": 10,
+          "points": 5
+        }
+      ]
+    },
+    {
+      "league": "premier-league",
+      "leagueAr": "الدوري الإنجليزي",
+      "leagueEn": "Premier League",
+      "rows": [
+        {
+          "pos": 1,
+          "team": "أرسنال",
+          "played": 15,
+          "won": 10,
+          "drawn": 4,
+          "lost": 1,
+          "points": 34
+        },
+        {
+          "pos": 2,
+          "team": "مانشستر سيتي",
+          "played": 15,
+          "won": 8,
+          "drawn": 4,
+          "lost": 3,
+          "points": 28
+        },
+        {
+          "pos": 3,
+          "team": "Brighton & Hove Albion",
+          "played": 15,
+          "won": 8,
+          "drawn": 3,
+          "lost": 4,
+          "points": 27
+        },
+        {
+          "pos": 4,
+          "team": "ليفربول",
+          "played": 15,
+          "won": 7,
+          "drawn": 5,
+          "lost": 3,
+          "points": 26
+        },
+        {
+          "pos": 5,
+          "team": "Brentford",
+          "played": 15,
+          "won": 6,
+          "drawn": 7,
+          "lost": 2,
+          "points": 25
+        },
+        {
+          "pos": 6,
+          "team": "Hull City",
+          "played": 15,
+          "won": 6,
+          "drawn": 6,
+          "lost": 3,
+          "points": 24
+        },
+        {
+          "pos": 7,
+          "team": "Leeds United",
+          "played": 15,
+          "won": 6,
+          "drawn": 6,
+          "lost": 3,
+          "points": 24
+        },
+        {
+          "pos": 8,
+          "team": "تشيلسي",
+          "played": 15,
+          "won": 7,
+          "drawn": 2,
+          "lost": 6,
+          "points": 23
+        },
+        {
+          "pos": 9,
+          "team": "Aston Villa",
+          "played": 15,
+          "won": 5,
+          "drawn": 7,
+          "lost": 3,
+          "points": 22
+        },
+        {
+          "pos": 10,
+          "team": "Newcastle United",
+          "played": 15,
+          "won": 6,
+          "drawn": 4,
+          "lost": 5,
+          "points": 22
+        },
+        {
+          "pos": 11,
+          "team": "AFC Bournemouth",
+          "played": 15,
+          "won": 6,
+          "drawn": 4,
+          "lost": 5,
+          "points": 22
+        },
+        {
+          "pos": 12,
+          "team": "توتنهام",
+          "played": 15,
+          "won": 5,
+          "drawn": 5,
+          "lost": 5,
+          "points": 20
+        },
+        {
+          "pos": 13,
+          "team": "Everton",
+          "played": 15,
+          "won": 4,
+          "drawn": 6,
+          "lost": 5,
+          "points": 18
+        },
+        {
+          "pos": 14,
+          "team": "Nottingham Forest",
+          "played": 15,
+          "won": 3,
+          "drawn": 6,
+          "lost": 6,
+          "points": 15
+        },
+        {
+          "pos": 15,
+          "team": "Coventry City",
+          "played": 15,
+          "won": 5,
+          "drawn": 0,
+          "lost": 10,
+          "points": 15
+        },
+        {
+          "pos": 16,
+          "team": "Fulham",
+          "played": 15,
+          "won": 2,
+          "drawn": 7,
+          "lost": 6,
+          "points": 13
+        },
+        {
+          "pos": 17,
+          "team": "Sunderland",
+          "played": 15,
+          "won": 3,
+          "drawn": 4,
+          "lost": 8,
+          "points": 13
+        },
+        {
+          "pos": 18,
+          "team": "Ipswich Town",
+          "played": 15,
+          "won": 3,
+          "drawn": 3,
+          "lost": 9,
+          "points": 12
+        },
+        {
+          "pos": 19,
+          "team": "مانشستر يونايتد",
+          "played": 15,
+          "won": 2,
+          "drawn": 5,
+          "lost": 8,
+          "points": 11
+        },
+        {
+          "pos": 20,
+          "team": "Crystal Palace",
+          "played": 15,
+          "won": 3,
+          "drawn": 2,
+          "lost": 10,
+          "points": 11
+        }
+      ]
+    },
+    {
+      "league": "champions-league",
+      "leagueAr": "دوري أبطال أوروبا",
+      "leagueEn": "UEFA Champions League",
+      "rows": [
+        {
+          "pos": 1,
+          "team": "ريال مدريد",
+          "played": 6,
+          "won": 6,
+          "drawn": 0,
+          "lost": 0,
+          "points": 18
+        },
+        {
+          "pos": 2,
+          "team": "برشلونة",
+          "played": 6,
+          "won": 5,
+          "drawn": 0,
+          "lost": 1,
+          "points": 15
+        },
+        {
+          "pos": 3,
+          "team": "باريس سان جيرمان",
+          "played": 6,
+          "won": 4,
+          "drawn": 2,
+          "lost": 0,
+          "points": 14
+        },
+        {
+          "pos": 4,
+          "team": "Como",
+          "played": 6,
+          "won": 4,
+          "drawn": 1,
+          "lost": 1,
+          "points": 13
+        },
+        {
+          "pos": 5,
+          "team": "Real Betis",
+          "played": 6,
+          "won": 4,
+          "drawn": 1,
+          "lost": 1,
+          "points": 13
+        },
+        {
+          "pos": 6,
+          "team": "Borussia Dortmund",
+          "played": 6,
+          "won": 4,
+          "drawn": 1,
+          "lost": 1,
+          "points": 13
+        },
+        {
+          "pos": 7,
+          "team": "ليفربول",
+          "played": 6,
+          "won": 4,
+          "drawn": 0,
+          "lost": 2,
+          "points": 12
+        },
+        {
+          "pos": 8,
+          "team": "Sporting CP",
+          "played": 6,
+          "won": 3,
+          "drawn": 2,
+          "lost": 1,
+          "points": 11
+        },
+        {
+          "pos": 9,
+          "team": "أرسنال",
+          "played": 6,
+          "won": 3,
+          "drawn": 2,
+          "lost": 1,
+          "points": 11
+        },
+        {
+          "pos": 10,
+          "team": "Aston Villa",
+          "played": 6,
+          "won": 3,
+          "drawn": 1,
+          "lost": 2,
+          "points": 10
+        },
+        {
+          "pos": 11,
+          "team": "مانشستر سيتي",
+          "played": 6,
+          "won": 3,
+          "drawn": 1,
+          "lost": 2,
+          "points": 10
+        },
+        {
+          "pos": 12,
+          "team": "Galatasaray",
+          "played": 6,
+          "won": 3,
+          "drawn": 1,
+          "lost": 2,
+          "points": 10
+        },
+        {
+          "pos": 13,
+          "team": "إنتر",
+          "played": 6,
+          "won": 3,
+          "drawn": 0,
+          "lost": 3,
+          "points": 9
+        },
+        {
+          "pos": 14,
+          "team": "FC Porto",
+          "played": 6,
+          "won": 3,
+          "drawn": 0,
+          "lost": 3,
+          "points": 9
+        },
+        {
+          "pos": 15,
+          "team": "Club Brugge",
+          "played": 6,
+          "won": 3,
+          "drawn": 0,
+          "lost": 3,
+          "points": 9
+        },
+        {
+          "pos": 16,
+          "team": "Villarreal",
+          "played": 6,
+          "won": 3,
+          "drawn": 0,
+          "lost": 3,
+          "points": 9
+        },
+        {
+          "pos": 17,
+          "team": "Fenerbahce",
+          "played": 6,
+          "won": 2,
+          "drawn": 3,
+          "lost": 1,
+          "points": 9
+        },
+        {
+          "pos": 18,
+          "team": "بايرن ميونخ",
+          "played": 6,
+          "won": 2,
+          "drawn": 2,
+          "lost": 2,
+          "points": 8
+        },
+        {
+          "pos": 19,
+          "team": "أتلتيكو مدريد",
+          "played": 6,
+          "won": 2,
+          "drawn": 2,
+          "lost": 2,
+          "points": 8
+        },
+        {
+          "pos": 20,
+          "team": "مانشستر يونايتد",
+          "played": 6,
+          "won": 2,
+          "drawn": 2,
+          "lost": 2,
+          "points": 8
+        },
+        {
+          "pos": 21,
+          "team": "Shakhtar Donetsk",
+          "played": 6,
+          "won": 2,
+          "drawn": 1,
+          "lost": 3,
+          "points": 7
+        },
+        {
+          "pos": 22,
+          "team": "LASK Linz",
+          "played": 6,
+          "won": 2,
+          "drawn": 1,
+          "lost": 3,
+          "points": 7
+        },
+        {
+          "pos": 23,
+          "team": "VfB Stuttgart",
+          "played": 6,
+          "won": 2,
+          "drawn": 1,
+          "lost": 3,
+          "points": 7
+        },
+        {
+          "pos": 24,
+          "team": "Viking FK",
+          "played": 6,
+          "won": 2,
+          "drawn": 1,
+          "lost": 3,
+          "points": 7
+        },
+        {
+          "pos": 25,
+          "team": "نابولي",
+          "played": 6,
+          "won": 2,
+          "drawn": 1,
+          "lost": 3,
+          "points": 7
+        },
+        {
+          "pos": 26,
+          "team": "RB Leipzig",
+          "played": 6,
+          "won": 2,
+          "drawn": 1,
+          "lost": 3,
+          "points": 7
+        },
+        {
+          "pos": 27,
+          "team": "Lille",
+          "played": 6,
+          "won": 2,
+          "drawn": 1,
+          "lost": 3,
+          "points": 7
+        },
+        {
+          "pos": 28,
+          "team": "Bodo/Glimt",
+          "played": 6,
+          "won": 2,
+          "drawn": 1,
+          "lost": 3,
+          "points": 7
+        },
+        {
+          "pos": 29,
+          "team": "AS Roma",
+          "played": 6,
+          "won": 1,
+          "drawn": 3,
+          "lost": 2,
+          "points": 6
+        },
+        {
+          "pos": 30,
+          "team": "Lens",
+          "played": 6,
+          "won": 2,
+          "drawn": 0,
+          "lost": 4,
+          "points": 6
+        },
+        {
+          "pos": 31,
+          "team": "PSV Eindhoven",
+          "played": 6,
+          "won": 1,
+          "drawn": 2,
+          "lost": 3,
+          "points": 5
+        },
+        {
+          "pos": 32,
+          "team": "Slavia Prague",
+          "played": 6,
+          "won": 1,
+          "drawn": 1,
+          "lost": 4,
+          "points": 4
+        },
+        {
+          "pos": 33,
+          "team": "AEK Athens",
+          "played": 6,
+          "won": 1,
+          "drawn": 1,
+          "lost": 4,
+          "points": 4
+        },
+        {
+          "pos": 34,
+          "team": "Feyenoord Rotterdam",
+          "played": 6,
+          "won": 1,
+          "drawn": 0,
+          "lost": 5,
+          "points": 3
+        },
+        {
+          "pos": 35,
+          "team": "Sabah FK",
+          "played": 6,
+          "won": 1,
+          "drawn": 0,
+          "lost": 5,
+          "points": 3
+        },
+        {
+          "pos": 36,
+          "team": "Slovan Bratislava",
+          "played": 6,
+          "won": 0,
+          "drawn": 0,
+          "lost": 6,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "league": "la-liga",
+      "leagueAr": "الدوري الإسباني",
+      "leagueEn": "La Liga",
+      "rows": [
+        {
+          "pos": 1,
+          "team": "برشلونة",
+          "played": 17,
+          "won": 16,
+          "drawn": 0,
+          "lost": 1,
+          "points": 48
+        },
+        {
+          "pos": 2,
+          "team": "ريال مدريد",
+          "played": 17,
+          "won": 13,
+          "drawn": 1,
+          "lost": 3,
+          "points": 40
+        },
+        {
+          "pos": 3,
+          "team": "أتلتيكو مدريد",
+          "played": 17,
+          "won": 11,
+          "drawn": 2,
+          "lost": 4,
+          "points": 35
+        },
+        {
+          "pos": 4,
+          "team": "Real Betis",
+          "played": 16,
+          "won": 9,
+          "drawn": 4,
+          "lost": 3,
+          "points": 31
+        },
+        {
+          "pos": 5,
+          "team": "Sevilla",
+          "played": 16,
+          "won": 7,
+          "drawn": 5,
+          "lost": 4,
+          "points": 26
+        },
+        {
+          "pos": 6,
+          "team": "Real Sociedad",
+          "played": 17,
+          "won": 8,
+          "drawn": 1,
+          "lost": 8,
+          "points": 25
+        },
+        {
+          "pos": 7,
+          "team": "Athletic Club",
+          "played": 16,
+          "won": 6,
+          "drawn": 6,
+          "lost": 4,
+          "points": 24
+        },
+        {
+          "pos": 8,
+          "team": "Villarreal",
+          "played": 16,
+          "won": 7,
+          "drawn": 3,
+          "lost": 6,
+          "points": 24
+        },
+        {
+          "pos": 9,
+          "team": "Alavés",
+          "played": 16,
+          "won": 5,
+          "drawn": 6,
+          "lost": 5,
+          "points": 21
+        },
+        {
+          "pos": 10,
+          "team": "Racing Santander",
+          "played": 16,
+          "won": 6,
+          "drawn": 3,
+          "lost": 7,
+          "points": 21
+        },
+        {
+          "pos": 11,
+          "team": "Deportivo",
+          "played": 16,
+          "won": 4,
+          "drawn": 7,
+          "lost": 5,
+          "points": 19
+        },
+        {
+          "pos": 12,
+          "team": "Osasuna",
+          "played": 16,
+          "won": 5,
+          "drawn": 4,
+          "lost": 7,
+          "points": 19
+        },
+        {
+          "pos": 13,
+          "team": "Espanyol",
+          "played": 16,
+          "won": 4,
+          "drawn": 6,
+          "lost": 6,
+          "points": 18
+        },
+        {
+          "pos": 14,
+          "team": "Rayo Vallecano",
+          "played": 16,
+          "won": 5,
+          "drawn": 3,
+          "lost": 8,
+          "points": 18
+        },
+        {
+          "pos": 15,
+          "team": "Valencia",
+          "played": 16,
+          "won": 4,
+          "drawn": 5,
+          "lost": 7,
+          "points": 17
+        },
+        {
+          "pos": 16,
+          "team": "Celta Vigo",
+          "played": 16,
+          "won": 2,
+          "drawn": 8,
+          "lost": 6,
+          "points": 14
+        },
+        {
+          "pos": 17,
+          "team": "Levante",
+          "played": 16,
+          "won": 2,
+          "drawn": 7,
+          "lost": 7,
+          "points": 13
+        },
+        {
+          "pos": 18,
+          "team": "Getafe",
+          "played": 16,
+          "won": 3,
+          "drawn": 4,
+          "lost": 9,
+          "points": 13
+        },
+        {
+          "pos": 19,
+          "team": "Elche",
+          "played": 16,
+          "won": 2,
+          "drawn": 6,
+          "lost": 8,
+          "points": 12
+        },
+        {
+          "pos": 20,
+          "team": "Málaga",
+          "played": 16,
+          "won": 0,
+          "drawn": 5,
+          "lost": 11,
+          "points": 5
+        }
+      ]
+    },
+    {
+      "league": "serie-a",
+      "leagueAr": "الدوري الإيطالي",
+      "leagueEn": "Serie A",
+      "rows": [
+        {
+          "pos": 1,
+          "team": "Lazio",
+          "played": 15,
+          "won": 12,
+          "drawn": 3,
+          "lost": 0,
+          "points": 39
+        },
+        {
+          "pos": 2,
+          "team": "إنتر",
+          "played": 15,
+          "won": 10,
+          "drawn": 4,
+          "lost": 1,
+          "points": 34
+        },
+        {
+          "pos": 3,
+          "team": "ميلان",
+          "played": 15,
+          "won": 10,
+          "drawn": 4,
+          "lost": 1,
+          "points": 34
+        },
+        {
+          "pos": 4,
+          "team": "AS Roma",
+          "played": 15,
+          "won": 10,
+          "drawn": 3,
+          "lost": 2,
+          "points": 33
+        },
+        {
+          "pos": 5,
+          "team": "Como",
+          "played": 15,
+          "won": 10,
+          "drawn": 2,
+          "lost": 3,
+          "points": 32
+        },
+        {
+          "pos": 6,
+          "team": "Frosinone",
+          "played": 15,
+          "won": 8,
+          "drawn": 3,
+          "lost": 4,
+          "points": 27
+        },
+        {
+          "pos": 7,
+          "team": "يوفنتوس",
+          "played": 15,
+          "won": 7,
+          "drawn": 3,
+          "lost": 5,
+          "points": 24
+        },
+        {
+          "pos": 8,
+          "team": "Bologna",
+          "played": 15,
+          "won": 6,
+          "drawn": 4,
+          "lost": 5,
+          "points": 22
+        },
+        {
+          "pos": 9,
+          "team": "Atalanta",
+          "played": 15,
+          "won": 6,
+          "drawn": 4,
+          "lost": 5,
+          "points": 22
+        },
+        {
+          "pos": 10,
+          "team": "نابولي",
+          "played": 15,
+          "won": 5,
+          "drawn": 5,
+          "lost": 5,
+          "points": 20
+        },
+        {
+          "pos": 11,
+          "team": "Genoa",
+          "played": 15,
+          "won": 5,
+          "drawn": 2,
+          "lost": 8,
+          "points": 17
+        },
+        {
+          "pos": 12,
+          "team": "Cagliari",
+          "played": 15,
+          "won": 5,
+          "drawn": 2,
+          "lost": 8,
+          "points": 17
+        },
+        {
+          "pos": 13,
+          "team": "Torino",
+          "played": 15,
+          "won": 4,
+          "drawn": 4,
+          "lost": 7,
+          "points": 16
+        },
+        {
+          "pos": 14,
+          "team": "Monza",
+          "played": 15,
+          "won": 5,
+          "drawn": 1,
+          "lost": 9,
+          "points": 16
+        },
+        {
+          "pos": 15,
+          "team": "Lecce",
+          "played": 15,
+          "won": 4,
+          "drawn": 1,
+          "lost": 10,
+          "points": 13
+        },
+        {
+          "pos": 16,
+          "team": "Fiorentina",
+          "played": 15,
+          "won": 3,
+          "drawn": 3,
+          "lost": 9,
+          "points": 12
+        },
+        {
+          "pos": 17,
+          "team": "Sassuolo",
+          "played": 15,
+          "won": 3,
+          "drawn": 3,
+          "lost": 9,
+          "points": 12
+        },
+        {
+          "pos": 18,
+          "team": "Parma",
+          "played": 15,
+          "won": 3,
+          "drawn": 2,
+          "lost": 10,
+          "points": 11
+        },
+        {
+          "pos": 19,
+          "team": "Venezia",
+          "played": 15,
+          "won": 3,
+          "drawn": 2,
+          "lost": 10,
+          "points": 11
+        },
+        {
+          "pos": 20,
+          "team": "Udinese",
+          "played": 15,
+          "won": 2,
+          "drawn": 3,
+          "lost": 10,
+          "points": 9
+        }
+      ]
+    },
+    {
+      "league": "bundesliga",
+      "leagueAr": "الدوري الألماني",
+      "leagueEn": "Bundesliga",
+      "rows": [
+        {
+          "pos": 1,
+          "team": "Borussia Dortmund",
+          "played": 13,
+          "won": 9,
+          "drawn": 3,
+          "lost": 1,
+          "points": 30
+        },
+        {
+          "pos": 2,
+          "team": "Bayer Leverkusen",
+          "played": 13,
+          "won": 9,
+          "drawn": 1,
+          "lost": 3,
+          "points": 28
+        },
+        {
+          "pos": 3,
+          "team": "SC Freiburg",
+          "played": 13,
+          "won": 8,
+          "drawn": 3,
+          "lost": 2,
+          "points": 27
+        },
+        {
+          "pos": 4,
+          "team": "بايرن ميونخ",
+          "played": 13,
+          "won": 7,
+          "drawn": 5,
+          "lost": 1,
+          "points": 26
+        },
+        {
+          "pos": 5,
+          "team": "RB Leipzig",
+          "played": 13,
+          "won": 7,
+          "drawn": 1,
+          "lost": 5,
+          "points": 22
+        },
+        {
+          "pos": 6,
+          "team": "Eintracht Frankfurt",
+          "played": 13,
+          "won": 5,
+          "drawn": 5,
+          "lost": 3,
+          "points": 20
+        },
+        {
+          "pos": 7,
+          "team": "Werder Bremen",
+          "played": 13,
+          "won": 5,
+          "drawn": 4,
+          "lost": 4,
+          "points": 19
+        },
+        {
+          "pos": 8,
+          "team": "SV Elversberg",
+          "played": 13,
+          "won": 6,
+          "drawn": 1,
+          "lost": 6,
+          "points": 19
+        },
+        {
+          "pos": 9,
+          "team": "FC Augsburg",
+          "played": 13,
+          "won": 5,
+          "drawn": 3,
+          "lost": 5,
+          "points": 18
+        },
+        {
+          "pos": 10,
+          "team": "VfB Stuttgart",
+          "played": 13,
+          "won": 5,
+          "drawn": 2,
+          "lost": 6,
+          "points": 17
+        },
+        {
+          "pos": 11,
+          "team": "FC Cologne",
+          "played": 13,
+          "won": 4,
+          "drawn": 4,
+          "lost": 5,
+          "points": 16
+        },
+        {
+          "pos": 12,
+          "team": "Mainz",
+          "played": 13,
+          "won": 5,
+          "drawn": 1,
+          "lost": 7,
+          "points": 16
+        },
+        {
+          "pos": 13,
+          "team": "TSG Hoffenheim",
+          "played": 13,
+          "won": 5,
+          "drawn": 1,
+          "lost": 7,
+          "points": 16
+        },
+        {
+          "pos": 14,
+          "team": "Hamburg SV",
+          "played": 13,
+          "won": 5,
+          "drawn": 1,
+          "lost": 7,
+          "points": 16
+        },
+        {
+          "pos": 15,
+          "team": "SC Paderborn 07",
+          "played": 13,
+          "won": 3,
+          "drawn": 4,
+          "lost": 6,
+          "points": 13
+        },
+        {
+          "pos": 16,
+          "team": "Schalke 04",
+          "played": 13,
+          "won": 2,
+          "drawn": 4,
+          "lost": 7,
+          "points": 10
+        },
+        {
+          "pos": 17,
+          "team": "1. FC Union Berlin",
+          "played": 13,
+          "won": 1,
+          "drawn": 4,
+          "lost": 8,
+          "points": 7
+        },
+        {
+          "pos": 18,
+          "team": "Borussia Mönchengladbach",
+          "played": 13,
+          "won": 1,
+          "drawn": 3,
+          "lost": 9,
+          "points": 6
+        }
+      ]
+    },
+    {
+      "league": "ligue-1",
+      "leagueAr": "الدوري الفرنسي",
+      "leagueEn": "Ligue 1",
+      "rows": [
+        {
+          "pos": 1,
+          "team": "باريس سان جيرمان",
+          "played": 14,
+          "won": 11,
+          "drawn": 2,
+          "lost": 1,
+          "points": 35
+        },
+        {
+          "pos": 2,
+          "team": "Marseille",
+          "played": 14,
+          "won": 9,
+          "drawn": 0,
+          "lost": 5,
+          "points": 27
+        },
+        {
+          "pos": 3,
+          "team": "Paris FC",
+          "played": 14,
+          "won": 7,
+          "drawn": 3,
+          "lost": 4,
+          "points": 24
+        },
+        {
+          "pos": 4,
+          "team": "Lyon",
+          "played": 14,
+          "won": 7,
+          "drawn": 2,
+          "lost": 5,
+          "points": 23
+        },
+        {
+          "pos": 5,
+          "team": "AS Monaco",
+          "played": 14,
+          "won": 6,
+          "drawn": 5,
+          "lost": 3,
+          "points": 23
+        },
+        {
+          "pos": 6,
+          "team": "Stade Rennais",
+          "played": 14,
+          "won": 7,
+          "drawn": 2,
+          "lost": 5,
+          "points": 23
+        },
+        {
+          "pos": 7,
+          "team": "Lille",
+          "played": 14,
+          "won": 6,
+          "drawn": 4,
+          "lost": 4,
+          "points": 22
+        },
+        {
+          "pos": 8,
+          "team": "Lorient",
+          "played": 14,
+          "won": 6,
+          "drawn": 4,
+          "lost": 4,
+          "points": 22
+        },
+        {
+          "pos": 9,
+          "team": "Brest",
+          "played": 14,
+          "won": 6,
+          "drawn": 3,
+          "lost": 5,
+          "points": 21
+        },
+        {
+          "pos": 10,
+          "team": "Lens",
+          "played": 14,
+          "won": 6,
+          "drawn": 2,
+          "lost": 6,
+          "points": 20
+        },
+        {
+          "pos": 11,
+          "team": "Nice",
+          "played": 14,
+          "won": 6,
+          "drawn": 2,
+          "lost": 6,
+          "points": 20
+        },
+        {
+          "pos": 12,
+          "team": "Toulouse",
+          "played": 14,
+          "won": 4,
+          "drawn": 6,
+          "lost": 4,
+          "points": 18
+        },
+        {
+          "pos": 13,
+          "team": "Le Mans",
+          "played": 14,
+          "won": 3,
+          "drawn": 6,
+          "lost": 5,
+          "points": 15
+        },
+        {
+          "pos": 14,
+          "team": "Troyes",
+          "played": 14,
+          "won": 4,
+          "drawn": 2,
+          "lost": 8,
+          "points": 14
+        },
+        {
+          "pos": 15,
+          "team": "Strasbourg",
+          "played": 14,
+          "won": 4,
+          "drawn": 1,
+          "lost": 9,
+          "points": 13
+        },
+        {
+          "pos": 16,
+          "team": "AJ Auxerre",
+          "played": 14,
+          "won": 3,
+          "drawn": 4,
+          "lost": 7,
+          "points": 13
+        },
+        {
+          "pos": 17,
+          "team": "Angers",
+          "played": 14,
+          "won": 3,
+          "drawn": 2,
+          "lost": 9,
+          "points": 11
+        },
+        {
+          "pos": 18,
+          "team": "Le Havre AC",
+          "played": 14,
+          "won": 2,
+          "drawn": 2,
+          "lost": 10,
+          "points": 8
+        }
+      ]
+    },
+    {
+      "league": "mls",
+      "leagueAr": "الدوري الأمريكي",
+      "leagueEn": "MLS",
+      "rows": [
+        {
+          "pos": 1,
+          "team": "Nashville SC",
+          "played": 34,
+          "won": 23,
+          "drawn": 8,
+          "lost": 3,
+          "points": 77
+        },
+        {
+          "pos": 1,
+          "team": "Vancouver Whitecaps",
+          "played": 34,
+          "won": 19,
+          "drawn": 7,
+          "lost": 8,
+          "points": 64
+        },
+        {
+          "pos": 2,
+          "team": "Inter Miami CF",
+          "played": 34,
+          "won": 16,
+          "drawn": 12,
+          "lost": 6,
+          "points": 60
+        },
+        {
+          "pos": 2,
+          "team": "FC Dallas",
+          "played": 34,
+          "won": 16,
+          "drawn": 10,
+          "lost": 8,
+          "points": 58
+        },
+        {
+          "pos": 3,
+          "team": "New England Revolution",
+          "played": 34,
+          "won": 18,
+          "drawn": 4,
+          "lost": 12,
+          "points": 58
+        },
+        {
+          "pos": 3,
+          "team": "St. Louis CITY SC",
+          "played": 34,
+          "won": 15,
+          "drawn": 9,
+          "lost": 10,
+          "points": 54
+        },
+        {
+          "pos": 4,
+          "team": "Chicago Fire FC",
+          "played": 34,
+          "won": 16,
+          "drawn": 7,
+          "lost": 11,
+          "points": 55
+        },
+        {
+          "pos": 4,
+          "team": "San Jose Earthquakes",
+          "played": 34,
+          "won": 14,
+          "drawn": 10,
+          "lost": 10,
+          "points": 52
+        },
+        {
+          "pos": 5,
+          "team": "Charlotte FC",
+          "played": 34,
+          "won": 15,
+          "drawn": 9,
+          "lost": 10,
+          "points": 54
+        },
+        {
+          "pos": 5,
+          "team": "Houston Dynamo FC",
+          "played": 34,
+          "won": 14,
+          "drawn": 9,
+          "lost": 11,
+          "points": 51
+        },
+        {
+          "pos": 6,
+          "team": "Philadelphia Union",
+          "played": 34,
+          "won": 14,
+          "drawn": 8,
+          "lost": 12,
+          "points": 50
+        },
+        {
+          "pos": 6,
+          "team": "LAFC",
+          "played": 34,
+          "won": 12,
+          "drawn": 11,
+          "lost": 11,
+          "points": 47
+        },
+        {
+          "pos": 7,
+          "team": "Columbus Crew",
+          "played": 34,
+          "won": 14,
+          "drawn": 5,
+          "lost": 15,
+          "points": 47
+        },
+        {
+          "pos": 7,
+          "team": "Portland Timbers",
+          "played": 34,
+          "won": 13,
+          "drawn": 7,
+          "lost": 14,
+          "points": 46
+        },
+        {
+          "pos": 8,
+          "team": "Orlando City SC",
+          "played": 34,
+          "won": 13,
+          "drawn": 7,
+          "lost": 14,
+          "points": 46
+        },
+        {
+          "pos": 8,
+          "team": "Seattle Sounders FC",
+          "played": 34,
+          "won": 12,
+          "drawn": 10,
+          "lost": 12,
+          "points": 46
+        },
+        {
+          "pos": 9,
+          "team": "FC Cincinnati",
+          "played": 34,
+          "won": 12,
+          "drawn": 10,
+          "lost": 12,
+          "points": 46
+        },
+        {
+          "pos": 9,
+          "team": "Real Salt Lake",
+          "played": 34,
+          "won": 13,
+          "drawn": 6,
+          "lost": 15,
+          "points": 45
+        },
+        {
+          "pos": 10,
+          "team": "Red Bull New York",
+          "played": 34,
+          "won": 12,
+          "drawn": 6,
+          "lost": 16,
+          "points": 42
+        },
+        {
+          "pos": 10,
+          "team": "Minnesota United FC",
+          "played": 34,
+          "won": 11,
+          "drawn": 11,
+          "lost": 12,
+          "points": 44
+        },
+        {
+          "pos": 11,
+          "team": "New York City FC",
+          "played": 34,
+          "won": 10,
+          "drawn": 12,
+          "lost": 12,
+          "points": 42
+        },
+        {
+          "pos": 11,
+          "team": "LA Galaxy",
+          "played": 34,
+          "won": 11,
+          "drawn": 11,
+          "lost": 12,
+          "points": 44
+        },
+        {
+          "pos": 12,
+          "team": "Toronto FC",
+          "played": 34,
+          "won": 9,
+          "drawn": 12,
+          "lost": 13,
+          "points": 39
+        },
+        {
+          "pos": 12,
+          "team": "Colorado Rapids",
+          "played": 34,
+          "won": 12,
+          "drawn": 7,
+          "lost": 15,
+          "points": 43
+        },
+        {
+          "pos": 13,
+          "team": "Atlanta United FC",
+          "played": 34,
+          "won": 9,
+          "drawn": 6,
+          "lost": 19,
+          "points": 33
+        },
+        {
+          "pos": 13,
+          "team": "San Diego FC",
+          "played": 34,
+          "won": 9,
+          "drawn": 11,
+          "lost": 14,
+          "points": 38
+        },
+        {
+          "pos": 14,
+          "team": "D.C. United",
+          "played": 34,
+          "won": 7,
+          "drawn": 12,
+          "lost": 15,
+          "points": 33
+        },
+        {
+          "pos": 14,
+          "team": "Austin FC",
+          "played": 34,
+          "won": 8,
+          "drawn": 10,
+          "lost": 16,
+          "points": 34
+        },
+        {
+          "pos": 15,
+          "team": "CF Montréal",
+          "played": 34,
+          "won": 6,
+          "drawn": 8,
+          "lost": 20,
+          "points": 26
+        },
+        {
+          "pos": 15,
+          "team": "Sporting Kansas City",
+          "played": 34,
+          "won": 7,
+          "drawn": 5,
+          "lost": 22,
+          "points": 26
+        }
+      ]
+    }
+  ]
 }
