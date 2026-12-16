@@ -8,7 +8,9 @@
 - مكتبة Python القياسية فقط.
 - ميزانية الخطة المجانية 100 طلب/يوم: طلب واحد لمباريات اليوم في كل
   تشغيل (الجدولة كل 10 دقائق في ساعات المباريات)، والترتيب مرة واحدة
-  يومياً (10 طلبات)، فيبقى المجموع ضمن ~76 طلباً في اليوم المزدحم.
+  يومياً (طلبا API-Football للإماراتي والقطري فقط)، والمباريات القادمة
+  لسبعة أيام تالية بطلب لكل يوم مرة واحدة يومياً (7 طلبات)، فيبقى
+  المجموع ضمن ~75 طلباً في اليوم المزدحم.
 - عند الفشل لا يُكتب فوق data.json الجيد؛ يبقى آخر ملف ناجح كما هو.
 
 وضع تجريبي دون شبكة ودون مفتاح:  ARDIYA_DEMO=1 python3 fetch.py
@@ -19,7 +21,7 @@ import sys
 import tempfile
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 API_BASE = "https://v3.football.api-sports.io"
@@ -61,6 +63,13 @@ STATUS_AR = {
     "PST": "مؤجلة", "CANC": "ملغاة", "ABD": "موقوفة", "SUSP": "موقوفة",
     "AWD": "انتهت", "WO": "انتهت",
 }
+
+# أسماء الأيام بالعربية بترتيب weekday() (الاثنين=0 ... الأحد=6).
+WEEKDAY_AR = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس",
+              "الجمعة", "السبت", "الأحد"]
+
+# أيام المباريات القادمة بعد اليوم؛ طلب واحد لكل يوم مرة يومياً.
+UPCOMING_DAYS = 7
 
 # قاموس أسماء عربية يُبنى تدريجياً؛ غياب الترجمة يُبقي الاسم الإنجليزي.
 TEAM_AR = {
@@ -119,7 +128,7 @@ def team_name(name):
     return TEAM_AR.get(name, name)
 
 
-def parse_matches(fixtures):
+def parse_matches(fixtures, by_date=False):
     matches = []
     for item in fixtures:
         league_id = (item.get("league") or {}).get("id")
@@ -143,6 +152,7 @@ def parse_matches(fixtures):
             "status": STATUS_AR.get(short, "لم تبدأ"),
             "date": kickoff.strftime("%Y-%m-%d"),
             "time": kickoff.strftime("%H:%M"),
+            "dayAr": WEEKDAY_AR[kickoff.weekday()],
         }
         if short in ("1H", "2H", "ET", "LIVE") and status.get("elapsed"):
             match["status"] = f"جارية {status['elapsed']}'"
@@ -150,7 +160,10 @@ def parse_matches(fixtures):
             match["homeScore"] = goals["home"]
             match["awayScore"] = goals["away"]
         matches.append(match)
-    matches.sort(key=lambda m: (ORDER[m["league"]], m["time"]))
+    if by_date:  # المباريات القادمة: بالتاريخ ثم الوقت ثم ترتيب البطولة
+        matches.sort(key=lambda m: (m["date"], m["time"], ORDER[m["league"]]))
+    else:  # مباريات اليوم: بترتيب البطولة ثم الوقت
+        matches.sort(key=lambda m: (ORDER[m["league"]], m["time"]))
     return matches
 
 
@@ -234,10 +247,36 @@ def standings_due(existing, today_str):
     return stamp != today_str
 
 
+def upcoming_due(existing, today_str):
+    """المباريات القادمة مرة يومياً: إن غابت أو كان جلبها من يوم سابق."""
+    if os.environ.get("ARDIYA_FORCE_UPCOMING") == "1":
+        return True
+    if not existing or "upcoming" not in existing:
+        return True
+    return existing.get("upcoming_date") != today_str
+
+
+def prune_upcoming(upcoming, today_str):
+    """إبقاء المباريات بعد اليوم فقط (تُحذف ما صارت اليوم أو مضت)."""
+    return [m for m in upcoming or []
+            if isinstance(m, dict) and m.get("date", "") > today_str]
+
+
+def fetch_upcoming(api, today):
+    """مباريات الأيام السبعة التالية: طلب واحد لكل يوم، مصفّاة للبطولات
+    العشر. يُرفع استثناء عند فشل أي يوم ليبقى القديم كما هو."""
+    fixtures = []
+    for offset in range(1, UPCOMING_DAYS + 1):
+        day = (today + timedelta(days=offset)).isoformat()
+        fixtures.extend(api.get(f"/fixtures?date={day}&timezone=Asia/Riyadh"))
+    return parse_matches(fixtures, by_date=True)
+
+
 def validate(data):
     assert isinstance(data["matches"], list)
     assert isinstance(data["standings"], list)
-    for m in data["matches"]:
+    assert isinstance(data["upcoming"], list)
+    for m in data["matches"] + data["upcoming"]:
         assert m["league"] in ORDER and m["home"] and m["away"]
         assert len(m["date"]) == 10 and len(m["time"]) == 5
     for s in data["standings"]:
@@ -259,6 +298,9 @@ def write_atomic(data):
 
 
 def demo_payloads(today_str):
+    today = datetime.strptime(today_str, "%Y-%m-%d").date()
+    tomorrow = (today + timedelta(days=1)).isoformat()
+    in_three = (today + timedelta(days=3)).isoformat()
     fixtures = [
         {"league": {"id": 307},
          "fixture": {"date": f"{today_str}T17:00:00+00:00",
@@ -277,13 +319,33 @@ def demo_payloads(today_str):
          "goals": {"home": None, "away": None}},
     ]
 
+    upcoming_fixtures = [
+        {"league": {"id": 140},
+         "fixture": {"date": f"{tomorrow}T20:00:00+00:00",
+                     "status": {"short": "NS", "elapsed": None}},
+         "teams": {"home": {"name": "Real Madrid"},
+                   "away": {"name": "Barcelona"}},
+         "goals": {"home": None, "away": None}},
+        {"league": {"id": 307},
+         "fixture": {"date": f"{in_three}T17:30:00+00:00",
+                     "status": {"short": "NS", "elapsed": None}},
+         "teams": {"home": {"name": "Al Ittihad"},
+                   "away": {"name": "Al Ahli"}},
+         "goals": {"home": None, "away": None}},
+        {"league": {"id": 999},  # بطولة خارج العشر: يجب أن تُصفّى
+         "fixture": {"date": f"{tomorrow}T18:00:00+00:00",
+                     "status": {"short": "NS", "elapsed": None}},
+         "teams": {"home": {"name": "X"}, "away": {"name": "Y"}},
+         "goals": {"home": None, "away": None}},
+    ]
+
     def standings(rows):
         return [{"league": {"standings": [[
             {"rank": i + 1, "team": {"name": name}, "points": pts,
              "all": {"played": p, "win": w, "draw": d, "lose": l}}
             for i, (name, p, w, d, l, pts) in enumerate(rows)]]}}]
 
-    return fixtures, standings
+    return fixtures, upcoming_fixtures, standings
 
 
 def main():
@@ -294,8 +356,10 @@ def main():
     demo = os.environ.get("ARDIYA_DEMO") == "1"
 
     if demo:
-        fixtures, standings_fn = demo_payloads(today_str)
+        fixtures, upcoming_fixtures, standings_fn = demo_payloads(today_str)
         matches = parse_matches(fixtures)
+        upcoming = parse_matches(upcoming_fixtures, by_date=True)
+        upcoming_date = today_str
         standings = []
         for key, ar, en, _lid in LEAGUES[:2]:
             parsed = parse_standings(standings_fn(
@@ -348,6 +412,25 @@ def main():
                 fresh.append(parsed or old_standings.get(league_key))
             standings = [s for s in fresh if s]
             standings.sort(key=lambda s: ORDER[s["league"]])
+
+        # المباريات القادمة مرة واحدة يومياً (7 طلبات)؛ في بقية التشغيلات
+        # تُعاد كما هي بعد حذف ما صار اليوم أو مضى، حفاظاً على الحصة.
+        upcoming = prune_upcoming((existing or {}).get("upcoming"), today_str)
+        upcoming_date = (existing or {}).get("upcoming_date")
+        if upcoming_due(existing, today_str):
+            if api.remaining is not None and api.remaining < 12:
+                print("حصة متبقية منخفضة؛ تخطيت المباريات القادمة.",
+                      file=sys.stderr)
+                if source_status == "ok":
+                    source_status = "quota_exhausted"
+            else:
+                try:
+                    upcoming = fetch_upcoming(api, today)
+                    upcoming_date = today_str
+                except Exception as exc:
+                    print(f"فشل جلب المباريات القادمة، أبقيت القديمة: {exc}",
+                          file=sys.stderr)
+                    source_status = "stale"
         requests = api.requests
 
     data = {
@@ -356,11 +439,14 @@ def main():
         "standings_date": today_str if standings else
                           (existing or {}).get("standings_date"),
         "matches": matches,
+        "upcoming": upcoming,
+        "upcoming_date": upcoming_date,
         "standings": standings,
     }
     validate(data)
     write_atomic(data)
-    print(f"كُتب {OUTPUT}: {len(matches)} مباراة، "
+    print(f"كُتب {OUTPUT}: {len(matches)} مباراة اليوم، "
+          f"{len(upcoming)} مباراة قادمة، "
           f"{len(standings)} جدول ترتيب، طلبات API: {requests}، "
           f"الحالة: {source_status}")
     return 0
