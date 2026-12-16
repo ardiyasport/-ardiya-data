@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""وسيط نتائج «عرضية»: يجلب مباريات اليوم من API-Football والترتيب
-من ESPN العام (دون مفتاح) ويكتب data.json بصيغة قالب Blogger.
-ترتيب API-Football بالخطة المجانية محجوب للموسم الحالي، لذا الترتيب
-من ESPN لثماني بطولات، ويبقى API-Football محاولة للإماراتي والقطري فقط.
+"""وسيط نتائج «عرضية»: يجلب مباريات اليوم من API-Football، والترتيب
+والمباريات القادمة من ESPN العام (دون مفتاح)، ويكتب data.json بصيغة
+قالب Blogger. ترتيب API-Football بالخطة المجانية محجوب للموسم الحالي
+ومبارياته القادمة فارغة (يحجب تواريخ المستقبل غالباً)، لذا الترتيب
+والمباريات القادمة من ESPN لثماني بطولات، ويبقى API-Football محاولة
+لترتيب الإماراتي والقطري فقط.
 
 - المفتاح من متغير البيئة API_FOOTBALL_KEY فقط، ولا يُكتب في أي ملف.
 - مكتبة Python القياسية فقط.
 - ميزانية الخطة المجانية 100 طلب/يوم: طلب واحد لمباريات اليوم في كل
   تشغيل (الجدولة كل 10 دقائق في ساعات المباريات)، والترتيب مرة واحدة
   يومياً (طلبا API-Football للإماراتي والقطري فقط)، والمباريات القادمة
-  لسبعة أيام تالية بطلب لكل يوم مرة واحدة يومياً (7 طلبات)، فيبقى
-  المجموع ضمن ~75 طلباً في اليوم المزدحم.
+  من ESPN دون حصة مرة واحدة يومياً، فيبقى مجموع API-Football ضمن
+  ~68 طلباً في اليوم المزدحم.
 - عند الفشل لا يُكتب فوق data.json الجيد؛ يبقى آخر ملف ناجح كما هو.
 
 وضع تجريبي دون شبكة ودون مفتاح:  ARDIYA_DEMO=1 python3 fetch.py
@@ -26,6 +28,7 @@ from zoneinfo import ZoneInfo
 
 API_BASE = "https://v3.football.api-sports.io"
 ESPN_BASE = "https://site.api.espn.com/apis/v2/sports/soccer"
+ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 
 # أكواد ESPN للترتيب (مختبَرة 200)؛ الإماراتي والقطري بلا كود معروف
 # (uae.1 وqat.1 أعادا 400) فيبقيان على محاولة API-Football.
@@ -262,14 +265,80 @@ def prune_upcoming(upcoming, today_str):
             if isinstance(m, dict) and m.get("date", "") > today_str]
 
 
-def fetch_upcoming(api, today):
-    """مباريات الأيام السبعة التالية: طلب واحد لكل يوم، مصفّاة للبطولات
-    العشر. يُرفع استثناء عند فشل أي يوم ليبقى القديم كما هو."""
-    fixtures = []
-    for offset in range(1, UPCOMING_DAYS + 1):
-        day = (today + timedelta(days=offset)).isoformat()
-        fixtures.extend(api.get(f"/fixtures?date={day}&timezone=Asia/Riyadh"))
-    return parse_matches(fixtures, by_date=True)
+ESPN_STATUS_AR = {
+    "STATUS_SCHEDULED": "لم تبدأ", "STATUS_POSTPONED": "مؤجلة",
+    "STATUS_CANCELED": "ملغاة", "STATUS_CANCELLED": "ملغاة",
+    "STATUS_DELAYED": "مؤجلة", "STATUS_SUSPENDED": "موقوفة",
+}
+
+
+def parse_espn_upcoming(payload, key, ar, en, today):
+    """أحداث ESPN scoreboard إلى صيغة upcoming، مصفّاة لما بعد اليوم
+    بتوقيت الرياض وحتى +7 أيام. يعيد قائمة (معرف الحدث، مباراة)."""
+    out = []
+    last_day = today + timedelta(days=UPCOMING_DAYS)
+    for event in (payload or {}).get("events") or []:
+        try:
+            kickoff = datetime.fromisoformat(
+                (event.get("date") or "").replace("Z", "+00:00")
+            ).astimezone(RIYADH)
+        except ValueError:
+            continue
+        if not (today < kickoff.date() <= last_day):
+            continue
+        comp = ((event.get("competitions") or [{}])[0]) or {}
+        home = away = ""
+        for side in comp.get("competitors") or []:
+            name = (side.get("team") or {}).get("displayName") or ""
+            if side.get("homeAway") == "home":
+                home = name
+            elif side.get("homeAway") == "away":
+                away = name
+        if not home or not away:
+            continue
+        status_name = (((event.get("status") or {}).get("type") or {})
+                       .get("name") or "")
+        out.append((event.get("id"), {
+            "league": key,
+            "leagueAr": ar,
+            "leagueEn": en,
+            "home": team_name(home),
+            "away": team_name(away),
+            "status": ESPN_STATUS_AR.get(status_name, "لم تبدأ"),
+            "date": kickoff.strftime("%Y-%m-%d"),
+            "time": kickoff.strftime("%H:%M"),
+            "dayAr": WEEKDAY_AR[kickoff.weekday()],
+        }))
+    return out
+
+
+def fetch_upcoming(today):
+    """مباريات الغد حتى +7 أيام من ESPN العام دون مفتاح، للبطولات
+    الثماني ذات الأكواد. نطاق dates=YYYYMMDD-YYYYMMDD يعيد 400 في
+    كرة القدم، لذا يُستعلم عن كل يوم على حدة (من اليوم لالتقاط ما يقع
+    غداً بتوقيت الرياض) وتُصفّى النتائج وتُزال المكررات بمعرف الحدث.
+    يُرفع استثناء عند فشل أي طلب ليبقى القديم كما هو."""
+    seen = {}
+    for key, ar, en, _lid in LEAGUES:
+        code = ESPN_CODES.get(key)
+        if not code:
+            continue
+        for offset in range(0, UPCOMING_DAYS + 1):
+            day = (today + timedelta(days=offset)).strftime("%Y%m%d")
+            req = urllib.request.Request(
+                f"{ESPN_SCOREBOARD}/{code}/scoreboard?dates={day}",
+                headers={"Accept": "application/json",
+                         "User-Agent": "ardiya-results/1.0"},
+            )
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            for event_id, match in parse_espn_upcoming(
+                    payload, key, ar, en, today):
+                seen[event_id or (key, match["date"], match["time"],
+                                  match["home"], match["away"])] = match
+    upcoming = list(seen.values())
+    upcoming.sort(key=lambda m: (m["date"], m["time"], ORDER[m["league"]]))
+    return upcoming
 
 
 def validate(data):
@@ -413,24 +482,18 @@ def main():
             standings = [s for s in fresh if s]
             standings.sort(key=lambda s: ORDER[s["league"]])
 
-        # المباريات القادمة مرة واحدة يومياً (7 طلبات)؛ في بقية التشغيلات
-        # تُعاد كما هي بعد حذف ما صار اليوم أو مضى، حفاظاً على الحصة.
+        # المباريات القادمة من ESPN مرة واحدة يومياً؛ في بقية التشغيلات
+        # تُعاد كما هي بعد حذف ما صار اليوم أو مضى. عند الفشل يبقى القديم.
         upcoming = prune_upcoming((existing or {}).get("upcoming"), today_str)
         upcoming_date = (existing or {}).get("upcoming_date")
         if upcoming_due(existing, today_str):
-            if api.remaining is not None and api.remaining < 12:
-                print("حصة متبقية منخفضة؛ تخطيت المباريات القادمة.",
+            try:
+                upcoming = fetch_upcoming(today)
+                upcoming_date = today_str
+            except Exception as exc:
+                print(f"فشل جلب المباريات القادمة، أبقيت القديمة: {exc}",
                       file=sys.stderr)
-                if source_status == "ok":
-                    source_status = "quota_exhausted"
-            else:
-                try:
-                    upcoming = fetch_upcoming(api, today)
-                    upcoming_date = today_str
-                except Exception as exc:
-                    print(f"فشل جلب المباريات القادمة، أبقيت القديمة: {exc}",
-                          file=sys.stderr)
-                    source_status = "stale"
+                source_status = "stale"
         requests = api.requests
 
     data = {
