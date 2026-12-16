@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T08:44:33Z",
+  "generated_at": "2026-12-16T09:21:06Z",
   "source_status": "stale",
   "standings_date": "2026-12-16",
   "matches": [
@@ -11,7 +11,8 @@
       "away": "الخلود",
       "status": "لم تبدأ",
       "date": "2026-12-16",
-      "time": "17:30"
+      "time": "17:30",
+      "dayAr": "الأربعاء"
     },
     {
       "league": "saudi",
@@ -21,7 +22,8 @@
       "away": "NEOM",
       "status": "لم تبدأ",
       "date": "2026-12-16",
-      "time": "17:45"
+      "time": "17:45",
+      "dayAr": "الأربعاء"
     },
     {
       "league": "saudi",
@@ -31,9 +33,12 @@
       "away": "Al-Nassr",
       "status": "لم تبدأ",
       "date": "2026-12-16",
-      "time": "19:00"
+      "time": "19:00",
+      "dayAr": "الأربعاء"
     }
   ],
+  "upcoming": [],
+  "upcoming_date": null,
   "standings": [
     {
       "league": "saudi",
