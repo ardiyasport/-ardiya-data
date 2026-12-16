@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T13:41:10Z",
+  "generated_at": "2026-12-16T14:35:21Z",
   "source_status": "ok",
   "standings_date": "2026-12-16",
   "matches": [
@@ -9,10 +9,12 @@
       "leagueEn": "Saudi Pro League",
       "home": "Al-Fateh",
       "away": "الخلود",
-      "status": "لم تبدأ",
+      "status": "جارية 6'",
       "date": "2026-12-16",
       "time": "17:30",
-      "dayAr": "الأربعاء"
+      "dayAr": "الأربعاء",
+      "homeScore": 0,
+      "awayScore": 0
     },
     {
       "league": "saudi",
