@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""وسيط نتائج «عرضية»: يجلب مباريات اليوم والترتيب من API-Football
-ويكتب data.json بالصيغة التي يقرأها قالب Blogger.
+"""وسيط نتائج «عرضية»: يجلب مباريات اليوم من API-Football والترتيب
+من ESPN العام (دون مفتاح) ويكتب data.json بصيغة قالب Blogger.
+ترتيب API-Football بالخطة المجانية محجوب للموسم الحالي، لذا الترتيب
+من ESPN لثماني بطولات، ويبقى API-Football محاولة للإماراتي والقطري فقط.
 
 - المفتاح من متغير البيئة API_FOOTBALL_KEY فقط، ولا يُكتب في أي ملف.
 - مكتبة Python القياسية فقط.
@@ -21,6 +23,15 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 API_BASE = "https://v3.football.api-sports.io"
+ESPN_BASE = "https://site.api.espn.com/apis/v2/sports/soccer"
+
+# أكواد ESPN للترتيب (مختبَرة 200)؛ الإماراتي والقطري بلا كود معروف
+# (uae.1 وqat.1 أعادا 400) فيبقيان على محاولة API-Football.
+ESPN_CODES = {
+    "saudi": "ksa.1", "premier-league": "eng.1", "la-liga": "esp.1",
+    "champions-league": "uefa.champions", "mls": "usa.1",
+    "serie-a": "ita.1", "bundesliga": "ger.1", "ligue-1": "fra.1",
+}
 RIYADH = ZoneInfo("Asia/Riyadh")
 OUTPUT = os.environ.get("ARDIYA_OUTPUT", "data.json")
 
@@ -61,9 +72,12 @@ TEAM_AR = {
     "Al Hazem": "الحزم", "Damac": "ضمك", "Neom": "نيوم",
     "Arsenal": "أرسنال", "Liverpool": "ليفربول", "Manchester City": "مانشستر سيتي",
     "Manchester United": "مانشستر يونايتد", "Chelsea": "تشيلسي",
-    "Tottenham": "توتنهام", "Real Madrid": "ريال مدريد", "Barcelona": "برشلونة",
+    "Tottenham": "توتنهام", "Tottenham Hotspur": "توتنهام",
+    "Real Madrid": "ريال مدريد", "Barcelona": "برشلونة",
     "Atletico Madrid": "أتلتيكو مدريد", "Bayern Munich": "بايرن ميونخ",
-    "Paris Saint Germain": "باريس سان جيرمان", "Inter": "إنتر",
+    "Paris Saint Germain": "باريس سان جيرمان",
+    "Paris Saint-Germain": "باريس سان جيرمان", "Inter": "إنتر",
+    "Internazionale": "إنتر", "Atlético Madrid": "أتلتيكو مدريد",
     "AC Milan": "ميلان", "Juventus": "يوفنتوس", "Napoli": "نابولي",
 }
 
@@ -160,6 +174,46 @@ def parse_standings(response, key, ar, en):
     if not rows:
         return None
     return {"league": key, "leagueAr": ar, "leagueEn": en, "rows": rows}
+
+
+def parse_espn_standings(payload, key, ar, en):
+    """بنية ESPN: children[].standings.entries[] مع stats قائمة name/value.
+    تُدمج المجموعات (مؤتمرا MLS مثلاً) في جدول واحد."""
+    rows = []
+    for child in (payload or {}).get("children") or []:
+        entries = ((child.get("standings") or {}).get("entries")) or []
+        for entry in entries:
+            stats = {st.get("name"): st.get("value")
+                     for st in entry.get("stats") or []}
+            def num(name):
+                v = stats.get(name)
+                return int(v) if isinstance(v, (int, float)) else None
+            rows.append({
+                "pos": num("rank"),
+                "team": team_name((entry.get("team") or {})
+                                  .get("displayName") or ""),
+                "played": num("gamesPlayed"),
+                "won": num("wins"),
+                "drawn": num("ties"),
+                "lost": num("losses"),
+                "points": num("points"),
+            })
+    rows = [r for r in rows if r["team"]]
+    if not rows:
+        return None
+    rows.sort(key=lambda r: (r["pos"] is None, r["pos"] or 0))
+    return {"league": key, "leagueAr": ar, "leagueEn": en, "rows": rows}
+
+
+def fetch_espn_standings(key, ar, en):
+    req = urllib.request.Request(
+        f"{ESPN_BASE}/{ESPN_CODES[key]}/standings",
+        headers={"Accept": "application/json",
+                 "User-Agent": "ardiya-results/1.0"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    return parse_espn_standings(payload, key, ar, en)
 
 
 def load_existing():
@@ -270,24 +324,30 @@ def main():
         standings = list(old_standings.values())
         source_status = "ok"
         if standings_due(existing, today_str):
-            if api.remaining is not None and api.remaining < 15:
-                source_status = "quota_exhausted"
-                print("حصة متبقية منخفضة؛ تخطيت الترتيب.", file=sys.stderr)
-            else:
-                fresh = []
-                for league_key, ar, en, lid in LEAGUES:
-                    try:
+            # ESPN دون مفتاح ولا حصة لثماني بطولات؛ API-Football للإماراتي
+            # والقطري فقط، ويخضع وحده لحارس الحصة.
+            fresh = []
+            for league_key, ar, en, lid in LEAGUES:
+                parsed = None
+                try:
+                    if league_key in ESPN_CODES:
+                        parsed = fetch_espn_standings(league_key, ar, en)
+                    elif api.remaining is not None and api.remaining < 15:
+                        print("حصة متبقية منخفضة؛ تخطيت ترتيب "
+                              f"{league_key}.", file=sys.stderr)
+                    else:
                         resp = api.get(
                             f"/standings?league={lid}"
                             f"&season={season_for(league_key, today)}")
                         parsed = parse_standings(resp, league_key, ar, en)
-                    except Exception as exc:
-                        print(f"فشل ترتيب {league_key}: {exc}", file=sys.stderr)
-                        parsed = None
-                        source_status = "stale"
-                    fresh.append(parsed or old_standings.get(league_key))
-                standings = [s for s in fresh if s]
-                standings.sort(key=lambda s: ORDER[s["league"]])
+                except Exception as exc:
+                    print(f"فشل ترتيب {league_key}: {exc}", file=sys.stderr)
+                    source_status = "stale"
+                if parsed is None and league_key in ESPN_CODES:
+                    source_status = "stale"
+                fresh.append(parsed or old_standings.get(league_key))
+            standings = [s for s in fresh if s]
+            standings.sort(key=lambda s: ORDER[s["league"]])
         requests = api.requests
 
     data = {
