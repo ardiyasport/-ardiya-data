@@ -1,0 +1,43 @@
+name: تحديث نتائج عرضية
+
+on:
+  schedule:
+    # كل 10 دقائق من 15:00 إلى 01:00 بتوقيت الرياض (12:00–22:00 UTC)،
+    # وهي ساعات المباريات تقريباً. ~66 تشغيلاً × طلب مباريات واحد
+    # + 10 طلبات ترتيب مرة يومياً = ضمن ميزانية 76 من حد 100.
+    - cron: "*/10 12-22 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ardiya-data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: جلب النتائج والترتيب
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python3 fetch.py
+
+      - name: ارتكاب data.json عند تغيّره فقط
+        run: |
+          if git diff --quiet -- data.json; then
+            echo "لا تغيّر في data.json"
+            exit 0
+          fi
+          git config user.name "ardiya-bot"
+          git config user.email "actions@github.com"
+          git add data.json
+          git commit -m "تحديث النتائج والترتيب"
+          git push

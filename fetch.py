@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""وسيط نتائج «عرضية»: يجلب مباريات اليوم والترتيب من API-Football
+ويكتب data.json بالصيغة التي يقرأها قالب Blogger.
+
+- المفتاح من متغير البيئة API_FOOTBALL_KEY فقط، ولا يُكتب في أي ملف.
+- مكتبة Python القياسية فقط.
+- ميزانية الخطة المجانية 100 طلب/يوم: طلب واحد لمباريات اليوم في كل
+  تشغيل (الجدولة كل 10 دقائق في ساعات المباريات)، والترتيب مرة واحدة
+  يومياً (10 طلبات)، فيبقى المجموع ضمن ~76 طلباً في اليوم المزدحم.
+- عند الفشل لا يُكتب فوق data.json الجيد؛ يبقى آخر ملف ناجح كما هو.
+
+وضع تجريبي دون شبكة ودون مفتاح:  ARDIYA_DEMO=1 python3 fetch.py
+"""
+import json
+import os
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+API_BASE = "https://v3.football.api-sports.io"
+RIYADH = ZoneInfo("Asia/Riyadh")
+OUTPUT = os.environ.get("ARDIYA_OUTPUT", "data.json")
+
+# البطولات العشر: (مفتاح القالب، الاسم العربي، الاسم الإنجليزي، رقم API-Football)
+# ⚠️ رقما الإماراتي (301) والقطري (305) قيم شائعة تحتاج تأكيداً من لوحة
+# API-Football أو نقطة نهاية /leagues قبل أول تشغيل حقيقي؛ بقية الأرقام معروفة.
+LEAGUES = [
+    ("saudi", "الدوري السعودي", "Saudi Pro League", 307),
+    ("uae", "الدوري الإماراتي", "UAE Pro League", 301),   # يحتاج تأكيداً
+    ("qatar", "الدوري القطري", "Qatar Stars League", 305),  # يحتاج تأكيداً
+    ("premier-league", "الدوري الإنجليزي", "Premier League", 39),
+    ("champions-league", "دوري أبطال أوروبا", "UEFA Champions League", 2),
+    ("la-liga", "الدوري الإسباني", "La Liga", 140),
+    ("serie-a", "الدوري الإيطالي", "Serie A", 135),
+    ("bundesliga", "الدوري الألماني", "Bundesliga", 78),
+    ("ligue-1", "الدوري الفرنسي", "Ligue 1", 61),
+    ("mls", "الدوري الأمريكي", "MLS", 253),
+]
+BY_ID = {lid: (key, ar, en) for key, ar, en, lid in LEAGUES}
+ORDER = {key: i for i, (key, *_rest) in enumerate(LEAGUES)}
+
+STATUS_AR = {
+    "TBD": "لم تبدأ", "NS": "لم تبدأ",
+    "1H": "جارية", "HT": "استراحة", "2H": "جارية", "ET": "جارية",
+    "BT": "استراحة", "P": "ركلات ترجيح", "LIVE": "جارية", "INT": "متوقفة مؤقتاً",
+    "FT": "انتهت", "AET": "انتهت", "PEN": "انتهت",
+    "PST": "مؤجلة", "CANC": "ملغاة", "ABD": "موقوفة", "SUSP": "موقوفة",
+    "AWD": "انتهت", "WO": "انتهت",
+}
+
+# قاموس أسماء عربية يُبنى تدريجياً؛ غياب الترجمة يُبقي الاسم الإنجليزي.
+TEAM_AR = {
+    "Al Hilal": "الهلال", "Al Nassr": "النصر", "Al Ittihad": "الاتحاد",
+    "Al Ahli": "الأهلي", "Al Shabab": "الشباب", "Al Ettifaq": "الاتفاق",
+    "Al Taawoun": "التعاون", "Al Fateh": "الفتح", "Al Fayha": "الفيحاء",
+    "Al Khaleej": "الخليج", "Al Riyadh": "الرياض", "Al Okhdood": "الأخدود",
+    "Al Qadsiah": "القادسية", "Al Kholood": "الخلود", "Al Najma": "النجمة",
+    "Al Hazem": "الحزم", "Damac": "ضمك", "Neom": "نيوم",
+    "Arsenal": "أرسنال", "Liverpool": "ليفربول", "Manchester City": "مانشستر سيتي",
+    "Manchester United": "مانشستر يونايتد", "Chelsea": "تشيلسي",
+    "Tottenham": "توتنهام", "Real Madrid": "ريال مدريد", "Barcelona": "برشلونة",
+    "Atletico Madrid": "أتلتيكو مدريد", "Bayern Munich": "بايرن ميونخ",
+    "Paris Saint Germain": "باريس سان جيرمان", "Inter": "إنتر",
+    "AC Milan": "ميلان", "Juventus": "يوفنتوس", "Napoli": "نابولي",
+}
+
+
+def season_for(league_key, today):
+    """الموسم تلقائياً: MLS بسنة تقويمية، والبقية تبدأ في الصيف."""
+    if league_key == "mls":
+        return today.year
+    return today.year if today.month >= 7 else today.year - 1
+
+
+class Api:
+    def __init__(self, key):
+        self.key = key
+        self.requests = 0
+        self.remaining = None
+
+    def get(self, path):
+        req = urllib.request.Request(
+            API_BASE + path,
+            headers={"x-apisports-key": self.key, "Accept": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            self.requests += 1
+            rem = resp.headers.get("x-ratelimit-requests-remaining")
+            if rem is not None:
+                try:
+                    self.remaining = int(rem)
+                except ValueError:
+                    pass
+            payload = json.loads(resp.read().decode("utf-8"))
+        errors = payload.get("errors")
+        if errors:
+            raise RuntimeError(f"API errors for {path}: {errors}")
+        return payload.get("response") or []
+
+
+def team_name(name):
+    return TEAM_AR.get(name, name)
+
+
+def parse_matches(fixtures):
+    matches = []
+    for item in fixtures:
+        league_id = (item.get("league") or {}).get("id")
+        if league_id not in BY_ID:
+            continue
+        key, ar, en = BY_ID[league_id]
+        fixture = item.get("fixture") or {}
+        status = (fixture.get("status") or {})
+        short = status.get("short") or "NS"
+        kickoff = datetime.fromisoformat(
+            (fixture.get("date") or "").replace("Z", "+00:00")
+        ).astimezone(RIYADH)
+        teams = item.get("teams") or {}
+        goals = item.get("goals") or {}
+        match = {
+            "league": key,
+            "leagueAr": ar,
+            "leagueEn": en,
+            "home": team_name((teams.get("home") or {}).get("name") or ""),
+            "away": team_name((teams.get("away") or {}).get("name") or ""),
+            "status": STATUS_AR.get(short, "لم تبدأ"),
+            "date": kickoff.strftime("%Y-%m-%d"),
+            "time": kickoff.strftime("%H:%M"),
+        }
+        if short in ("1H", "2H", "ET", "LIVE") and status.get("elapsed"):
+            match["status"] = f"جارية {status['elapsed']}'"
+        if goals.get("home") is not None and goals.get("away") is not None:
+            match["homeScore"] = goals["home"]
+            match["awayScore"] = goals["away"]
+        matches.append(match)
+    matches.sort(key=lambda m: (ORDER[m["league"]], m["time"]))
+    return matches
+
+
+def parse_standings(response, key, ar, en):
+    if not response:
+        return None
+    groups = ((response[0].get("league") or {}).get("standings")) or []
+    rows = []
+    for group in groups:  # MLS مؤتمران؛ بقية البطولات مجموعة واحدة
+        for row in group:
+            stats = row.get("all") or {}
+            rows.append({
+                "pos": row.get("rank"),
+                "team": team_name((row.get("team") or {}).get("name") or ""),
+                "played": stats.get("played"),
+                "won": stats.get("win"),
+                "drawn": stats.get("draw"),
+                "lost": stats.get("lose"),
+                "points": row.get("points"),
+            })
+    if not rows:
+        return None
+    return {"league": key, "leagueAr": ar, "leagueEn": en, "rows": rows}
+
+
+def load_existing():
+    try:
+        with open(OUTPUT, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def standings_due(existing, today_str):
+    """الترتيب مرة يومياً: إن غاب أو كان من يوم سابق بتوقيت الرياض."""
+    if os.environ.get("ARDIYA_FORCE_STANDINGS") == "1":
+        return True
+    if not existing or not existing.get("standings"):
+        return True
+    stamp = existing.get("standings_date")
+    return stamp != today_str
+
+
+def validate(data):
+    assert isinstance(data["matches"], list)
+    assert isinstance(data["standings"], list)
+    for m in data["matches"]:
+        assert m["league"] in ORDER and m["home"] and m["away"]
+        assert len(m["date"]) == 10 and len(m["time"]) == 5
+    for s in data["standings"]:
+        assert s["league"] in ORDER and s["rows"]
+
+
+def write_atomic(data):
+    directory = os.path.dirname(os.path.abspath(OUTPUT))
+    fd, tmp = tempfile.mkstemp(dir=directory, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+        os.replace(tmp, OUTPUT)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
+def demo_payloads(today_str):
+    fixtures = [
+        {"league": {"id": 307},
+         "fixture": {"date": f"{today_str}T17:00:00+00:00",
+                     "status": {"short": "FT", "elapsed": 90}},
+         "teams": {"home": {"name": "Al Hilal"}, "away": {"name": "Al Nassr"}},
+         "goals": {"home": 2, "away": 1}},
+        {"league": {"id": 39},
+         "fixture": {"date": f"{today_str}T20:00:00+00:00",
+                     "status": {"short": "NS", "elapsed": None}},
+         "teams": {"home": {"name": "Arsenal"}, "away": {"name": "Liverpool"}},
+         "goals": {"home": None, "away": None}},
+        {"league": {"id": 999},  # بطولة خارج العشر: يجب أن تُصفّى
+         "fixture": {"date": f"{today_str}T18:00:00+00:00",
+                     "status": {"short": "NS", "elapsed": None}},
+         "teams": {"home": {"name": "X"}, "away": {"name": "Y"}},
+         "goals": {"home": None, "away": None}},
+    ]
+
+    def standings(rows):
+        return [{"league": {"standings": [[
+            {"rank": i + 1, "team": {"name": name}, "points": pts,
+             "all": {"played": p, "win": w, "draw": d, "lose": l}}
+            for i, (name, p, w, d, l, pts) in enumerate(rows)]]}}]
+
+    return fixtures, standings
+
+
+def main():
+    now_riyadh = datetime.now(RIYADH)
+    today = now_riyadh.date()
+    today_str = today.isoformat()
+    existing = load_existing()
+    demo = os.environ.get("ARDIYA_DEMO") == "1"
+
+    if demo:
+        fixtures, standings_fn = demo_payloads(today_str)
+        matches = parse_matches(fixtures)
+        standings = []
+        for key, ar, en, _lid in LEAGUES[:2]:
+            parsed = parse_standings(standings_fn(
+                [("Al Hilal", 12, 10, 1, 1, 31), ("Al Nassr", 12, 9, 2, 1, 29)]),
+                key, ar, en)
+            if parsed:
+                standings.append(parsed)
+        source_status = "ok"
+        requests = 0
+    else:
+        key = os.environ.get("API_FOOTBALL_KEY", "").strip()
+        if not key:
+            print("API_FOOTBALL_KEY غير مضبوط؛ لم يُكتب شيء.", file=sys.stderr)
+            return 2
+        api = Api(key)
+        try:
+            fixtures = api.get(
+                f"/fixtures?date={today_str}&timezone=Asia/Riyadh")
+        except Exception as exc:  # يبقى data.json الجيد كما هو
+            print(f"فشل جلب المباريات، أبقيت الملف السابق: {exc}", file=sys.stderr)
+            return 1
+        matches = parse_matches(fixtures)
+
+        old_standings = {s["league"]: s
+                         for s in (existing or {}).get("standings", [])}
+        standings = list(old_standings.values())
+        source_status = "ok"
+        if standings_due(existing, today_str):
+            if api.remaining is not None and api.remaining < 15:
+                source_status = "quota_exhausted"
+                print("حصة متبقية منخفضة؛ تخطيت الترتيب.", file=sys.stderr)
+            else:
+                fresh = []
+                for league_key, ar, en, lid in LEAGUES:
+                    try:
+                        resp = api.get(
+                            f"/standings?league={lid}"
+                            f"&season={season_for(league_key, today)}")
+                        parsed = parse_standings(resp, league_key, ar, en)
+                    except Exception as exc:
+                        print(f"فشل ترتيب {league_key}: {exc}", file=sys.stderr)
+                        parsed = None
+                        source_status = "stale"
+                    fresh.append(parsed or old_standings.get(league_key))
+                standings = [s for s in fresh if s]
+                standings.sort(key=lambda s: ORDER[s["league"]])
+        requests = api.requests
+
+    data = {
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source_status": source_status,
+        "standings_date": today_str if standings else
+                          (existing or {}).get("standings_date"),
+        "matches": matches,
+        "standings": standings,
+    }
+    validate(data)
+    write_atomic(data)
+    print(f"كُتب {OUTPUT}: {len(matches)} مباراة، "
+          f"{len(standings)} جدول ترتيب، طلبات API: {requests}، "
+          f"الحالة: {source_status}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
